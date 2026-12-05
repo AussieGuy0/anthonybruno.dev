@@ -1,6 +1,6 @@
 :root {
     /* Font sizes */
-    --default-font-size: 18px;
+    --default-font-size: 19px;
     --mobile-font-size: 16px;
 
     /* Colors - Light theme (default) */
@@ -171,7 +171,7 @@ pre {
 
 .wrapper {
     margin: 0px auto;
-    max-width: 680px;
+    max-width: 740px;
     padding: 0px 10px 0px 10px;
 }
 
