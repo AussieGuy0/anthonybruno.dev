@@ -1,3 +1,5 @@
+.PHONY: all fetch_goodreads fetch_strava fetch_til new_post build serve
+
 all: fetch_til serve
 
 fetch_goodreads:
