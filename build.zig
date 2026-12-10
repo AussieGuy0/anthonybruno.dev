@@ -1,6 +1,7 @@
 //! Builds the site with hyde, the version pinned in build.zig.zon:
 //!
-//!   zig build                         build the site into _site
+//!   zig build                         build the site into _site (and hyde
+//!                                     into zig-out/bin)
 //!   zig build serve -- --livereload   serve it, rebuilding on changes
 //!
 //! Arguments after `--` go to hyde (see `zig build hyde -- --help`).
@@ -14,6 +15,9 @@ pub fn build(b: *std.Build) void {
         .target = b.resolveTargetQuery(.{ .cpu_model = .baseline }),
         .optimize = .ReleaseSafe,
     }).artifact("hyde");
+
+    // zig-out/bin/hyde, which CI caches.
+    b.installArtifact(hyde);
 
     const site = runHyde(b, hyde, "build");
     b.default_step.dependOn(&site.step);

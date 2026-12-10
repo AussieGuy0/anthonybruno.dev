@@ -11,11 +11,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      # Installs the Zig version in build.zig.zon, and caches Zig's build
-      # cache, so hyde is only compiled when its pinned version changes.
-      - uses: mlugg/setup-zig@v2
-      # Fetches and builds hyde (pinned in build.zig.zon), then the site.
-      - run: zig build
+      # The hyde binary, cached until build.zig or build.zig.zon (which pins
+      # hyde) changes.
+      - uses: actions/cache@v4
+        id: hyde
+        with:
+          path: zig-out/bin/hyde
+          key: hyde-${{ runner.os }}-${{ hashFiles('build.zig', 'build.zig.zon') }}
+      # Without it: install the Zig version in build.zig.zon, and build hyde
+      # and the site.
+      - if: steps.hyde.outputs.cache-hit != 'true'
+        uses: mlugg/setup-zig@v2
+        with:
+          use-cache: false
+      - if: steps.hyde.outputs.cache-hit != 'true'
+        run: zig build
+      - if: steps.hyde.outputs.cache-hit == 'true'
+        run: zig-out/bin/hyde build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: "_site/"
