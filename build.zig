@@ -8,7 +8,10 @@ const std = @import("std");
 
 pub fn build(b: *std.Build) void {
     const hyde = b.dependency("hyde", .{
-        .target = b.graph.host,
+        // The host's OS and architecture, but a baseline CPU rather than the
+        // host's exact model, so CI runners with different CPUs share the
+        // cached build.
+        .target = b.resolveTargetQuery(.{ .cpu_model = .baseline }),
         .optimize = .ReleaseSafe,
     }).artifact("hyde");
 
