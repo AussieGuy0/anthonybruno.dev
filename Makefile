@@ -16,3 +16,13 @@ new_post:
 
 serve:
 	docker compose up
+
+# Build and serve with hyde (https://github.com/AussieGuy0/hyde) instead of
+# Jekyll: set HYDE to the hyde binary if it isn't on the PATH.
+HYDE ?= hyde
+
+build_hyde:
+	$(HYDE) build
+
+serve_hyde:
+	$(HYDE) serve --livereload

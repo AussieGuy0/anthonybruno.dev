@@ -1,4 +1,4 @@
-name: Jekyll Build and Deploy
+name: Build and Deploy
 
 on:
   push:
@@ -10,12 +10,25 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: ruby/setup-ruby@v1
+      - uses: actions/checkout@v5
+      # Hyde, the static site generator, at a fixed commit. It's checked out
+      # into a dot directory, which hyde leaves out of the site.
+      - uses: actions/checkout@v5
         with:
-          ruby-version: '4.0' # latest 4.0.x patch; not needed with a .ruby-version file
-          bundler-cache: true # runs 'bundle install' and caches installed gems automatically
-      - run: bundle exec jekyll build
+          repository: AussieGuy0/hyde
+          ref: 1439d0e282af05b19efe1942d3f6f95c4f2c483f
+          path: .hyde
+          # hyde is private: this needs a token that can read it. Without the
+          # secret, the workflow's own token works once hyde is public.
+          token: ${{ secrets.HYDE_TOKEN || github.token }}
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+      - name: Build hyde
+        working-directory: .hyde
+        run: zig build -Doptimize=ReleaseSafe
+      - name: Build site
+        run: .hyde/zig-out/bin/hyde build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: "_site/"
