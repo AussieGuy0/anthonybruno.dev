@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: AussieGuy0/hyde
-          ref: b55310968caef62188ad3e7211559e8692389351
+          ref: ab2bb7fd9feea276f5353c724e81b37199d890a8
           path: .hyde
           # hyde is private: this needs a token that can read it. Without the
           # secret, the workflow's own token works once hyde is public.
