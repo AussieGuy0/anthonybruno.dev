@@ -1,0 +1,6 @@
+# Tool versions for working on the site: `mise install` sets them up.
+[tools]
+# Builds hyde (`make build`, `make serve`); matches build.zig.zon.
+zig = "0.17.1"
+# Runs the Goodreads and Strava sync scripts in _scripts/.
+go = "1.25"

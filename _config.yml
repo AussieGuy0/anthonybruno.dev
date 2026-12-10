@@ -9,6 +9,7 @@ exclude:
   - CNAME
   - Makefile
   - vendor
+  - mise.toml
   - build.zig
   - build.zig.zon
   - zig-out

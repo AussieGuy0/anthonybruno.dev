@@ -11,19 +11,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      # The hyde binary, cached until build.zig or build.zig.zon (which pins
-      # hyde) changes.
+      # The hyde binary, cached until build.zig, build.zig.zon (which pins
+      # hyde) or mise.toml (which pins Zig) changes.
       - uses: actions/cache@v4
         id: hyde
         with:
           path: zig-out/bin/hyde
-          key: hyde-${{ runner.os }}-${{ hashFiles('build.zig', 'build.zig.zon') }}
-      # Without it: install the Zig version in build.zig.zon, and build hyde
+          key: hyde-${{ runner.os }}-${{ hashFiles('build.zig', 'build.zig.zon', 'mise.toml') }}
+      # Without it: install Zig (the version in mise.toml), and build hyde
       # and the site.
       - if: steps.hyde.outputs.cache-hit != 'true'
-        uses: mlugg/setup-zig@v2
+        uses: jdx/mise-action@v3
         with:
-          use-cache: false
+          install_args: zig
       - if: steps.hyde.outputs.cache-hit != 'true'
         run: zig build
       - if: steps.hyde.outputs.cache-hit == 'true'

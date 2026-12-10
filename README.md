@@ -5,9 +5,12 @@ Personal website hosted at anthonybruno.dev. Built with
 ## Running locally
 
 ### Pre-reqs
+`mise install` sets up the versions in `mise.toml` with
+[mise](https://mise.jdx.dev). Otherwise:
+
 - [Zig](https://ziglang.org/download/) 0.17.1 (hyde itself is pinned in
   `build.zig.zon` and built automatically)
-- Go (1.13+)
+- Go 1.25, for the Goodreads and Strava scripts
 
 ### Commands
 
