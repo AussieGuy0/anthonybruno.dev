@@ -1,5 +1,3 @@
-jekyll_version=4.2.2
-
 all: fetch_til serve
 
 fetch_goodreads:
@@ -14,15 +12,9 @@ fetch_til:
 new_post:
 	- cd _scripts && ./createPost.sh
 
+# Builds and serves the site with hyde, pinned in build.zig.zon (needs Zig).
+build:
+	zig build
+
 serve:
-	docker compose up
-
-# Build and serve with hyde (https://github.com/AussieGuy0/hyde) instead of
-# Jekyll: set HYDE to the hyde binary if it isn't on the PATH.
-HYDE ?= hyde
-
-build_hyde:
-	$(HYDE) build
-
-serve_hyde:
-	$(HYDE) serve --livereload
+	zig build serve -- --livereload --config _config.yml,_config_dev.yml

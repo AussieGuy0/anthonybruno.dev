@@ -11,24 +11,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      # Hyde, the static site generator, at a fixed commit. It's checked out
-      # into a dot directory, which hyde leaves out of the site.
-      - uses: actions/checkout@v5
-        with:
-          repository: AussieGuy0/hyde
-          ref: ab2bb7fd9feea276f5353c724e81b37199d890a8
-          path: .hyde
-          # hyde is private: this needs a token that can read it. Without the
-          # secret, the workflow's own token works once hyde is public.
-          token: ${{ secrets.HYDE_TOKEN || github.token }}
+      # Installs the Zig version in build.zig.zon, and caches Zig's build
+      # cache, so hyde is only compiled when its pinned version changes.
       - uses: mlugg/setup-zig@v2
-        with:
-          version: 0.17.1
-      - name: Build hyde
-        working-directory: .hyde
-        run: zig build -Doptimize=ReleaseSafe
-      - name: Build site
-        run: .hyde/zig-out/bin/hyde build
+      # Fetches and builds hyde (pinned in build.zig.zon), then the site.
+      - run: zig build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: "_site/"

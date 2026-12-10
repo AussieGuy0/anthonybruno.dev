@@ -1,0 +1,14 @@
+.{
+    .name = .anthonybruno_dev,
+    .version = "0.0.0",
+    .fingerprint = 0x57a4a6bba4cfe3e1,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        // The site generator. To update: zig fetch --save git+https://github.com/AussieGuy0/hyde
+        .hyde = .{
+            .url = "git+https://github.com/AussieGuy0/hyde#ab2bb7fd9feea276f5353c724e81b37199d890a8",
+            .hash = "hyde-0.1.0-nv3yeg1QBQCWngrdtvFZQ8Kf6ZFP8CuCNlWhoFY-5756",
+        },
+    },
+    .paths = .{ "build.zig", "build.zig.zon" },
+}

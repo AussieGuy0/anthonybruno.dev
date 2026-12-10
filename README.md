@@ -1,22 +1,21 @@
 # anthonybruno.dev
-Personal website hosted at anthonybruno.dev. Uses
-[Jekyll](https://jekyllrb.com).
+Personal website hosted at anthonybruno.dev. Built with
+[hyde](https://github.com/AussieGuy0/hyde), a Jekyll-compatible site generator.
 
 ## Running locally
 
 ### Pre-reqs
-- Docker
+- [Zig](https://ziglang.org/download/) 0.17.1 (hyde itself is pinned in
+  `build.zig.zon` and built automatically)
 - Go (1.13+)
 
 ### Commands
 
 ## Build and serve site
-`make serve`
+`make serve` (http://localhost:4000, reloads pages on changes), or
+`make build` to only build into `_site/`.
 
-Or with [hyde](https://github.com/AussieGuy0/hyde), which CI uses (needs a
-`hyde` binary: `zig build -Doptimize=ReleaseSafe` in a hyde checkout, then
-put `zig-out/bin/hyde` on the PATH or pass `HYDE=path/to/hyde`):
-`make serve_hyde`, or `make build_hyde` to only build into `_site/`.
+To update hyde: `zig fetch --save git+https://github.com/AussieGuy0/hyde`
 
 ## Pull read books from Goodreads
 `make fetch_goodreads`
