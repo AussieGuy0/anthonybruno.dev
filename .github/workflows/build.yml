@@ -1,4 +1,4 @@
-name: Jekyll Build and Deploy
+name: Build and Deploy
 
 on:
   push:
@@ -10,12 +10,24 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: ruby/setup-ruby@v1
+      - uses: actions/checkout@v5
+      # The hyde binary, cached until build.zig, build.zig.zon (which pins
+      # hyde) or mise.toml (which pins Zig) changes.
+      - uses: actions/cache@v4
+        id: hyde
         with:
-          ruby-version: '4.0' # latest 4.0.x patch; not needed with a .ruby-version file
-          bundler-cache: true # runs 'bundle install' and caches installed gems automatically
-      - run: bundle exec jekyll build
+          path: zig-out/bin/hyde
+          key: hyde-${{ runner.os }}-${{ hashFiles('build.zig', 'build.zig.zon', 'mise.toml') }}
+      # Without it: install Zig (the version in mise.toml), and build hyde
+      # and the site.
+      - if: steps.hyde.outputs.cache-hit != 'true'
+        uses: jdx/mise-action@v3
+        with:
+          install_args: zig
+      - if: steps.hyde.outputs.cache-hit != 'true'
+        run: zig build
+      - if: steps.hyde.outputs.cache-hit == 'true'
+        run: zig-out/bin/hyde build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: "_site/"

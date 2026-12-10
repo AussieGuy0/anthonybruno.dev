@@ -1,4 +1,4 @@
-jekyll_version=4.2.2
+.PHONY: all fetch_goodreads fetch_strava fetch_til new_post build serve
 
 all: fetch_til serve
 
@@ -14,5 +14,9 @@ fetch_til:
 new_post:
 	- cd _scripts && ./createPost.sh
 
+# Builds and serves the site with hyde, pinned in build.zig.zon (needs Zig).
+build:
+	zig build
+
 serve:
-	docker compose up
+	zig build serve -- --livereload --config _config.yml,_config_dev.yml

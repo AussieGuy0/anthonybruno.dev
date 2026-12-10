@@ -8,3 +8,8 @@ vendor/
 # Go executables
 _scripts/strava/strava
 _scripts/strava/authorize/authorize
+
+# Zig (hyde)
+.zig-cache/
+zig-out/
+zig-pkg/

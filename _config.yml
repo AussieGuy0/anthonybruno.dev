@@ -9,8 +9,12 @@ exclude:
   - CNAME
   - Makefile
   - vendor
-  - Dockerfile
-  - docker-compose.yml
+  - mise.toml
+  - build.zig
+  - build.zig.zon
+  - zig-out
+  - zig-pkg
+  - .zig-cache
 collections:
   read_books:
     output: true
