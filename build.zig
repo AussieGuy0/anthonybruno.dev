@@ -3,6 +3,7 @@
 //!   zig build                         build the site into _site (and hyde
 //!                                     into zig-out/bin)
 //!   zig build serve -- --livereload   serve it, rebuilding on changes
+//!   zig build check                   fail if any internal link is broken
 //!
 //! Arguments after `--` go to hyde (see `zig build hyde -- --help`).
 const std = @import("std");
@@ -25,6 +26,9 @@ pub fn build(b: *std.Build) void {
 
     const serve = runHyde(b, hyde, "serve");
     b.step("serve", "Serve the site and rebuild it on changes").dependOn(&serve.step);
+
+    const check = runHyde(b, hyde, "check");
+    b.step("check", "Check the site for broken links").dependOn(&check.step);
 
     const run = runHyde(b, hyde, null);
     b.step("hyde", "Run hyde with the arguments after --").dependOn(&run.step);

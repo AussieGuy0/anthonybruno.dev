@@ -1,4 +1,4 @@
-.PHONY: all fetch_goodreads fetch_strava fetch_til new_post build serve
+.PHONY: all fetch_goodreads fetch_strava fetch_til new_post build serve check
 
 all: fetch_til serve
 
@@ -20,3 +20,7 @@ build:
 
 serve:
 	zig build serve -- --livereload --config _config.yml,_config_dev.yml
+
+# Fails if any internal link or #anchor is broken.
+check:
+	zig build check

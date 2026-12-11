@@ -3,6 +3,7 @@ plugins:
   - jekyll-seo-tag
   - jekyll-feed
   - jekyll-redirect-from
+  - jekyll-sitemap
 highlighter: rouge
 permalink: pretty
 exclude:
