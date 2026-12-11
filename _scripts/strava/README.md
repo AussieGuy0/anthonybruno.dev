@@ -17,7 +17,7 @@ Fetches activities from Strava and generates Jekyll collection files.
 
 3. **Fetch activities**:
    ```bash
-   make fetch_strava
+   mise run fetch_strava
    ```
 
 ## Environment Variables

@@ -15,15 +15,15 @@ Personal website hosted at anthonybruno.dev. Built with
 ### Commands
 
 ## Build and serve site
-`make serve` (http://localhost:4000, reloads pages on changes), or
-`make build` to only build into `_site/`. `make check` fails if any internal
+`mise run serve` (http://localhost:4000, reloads pages on changes), or
+`mise run build` to only build into `_site/`. `mise run check` fails if any internal
 link is broken (CI runs it too).
 
 To update hyde: `zig fetch --save git+https://github.com/AussieGuy0/hyde`
 
 ## Pull read books from Goodreads
-`make fetch_goodreads`
+`mise run fetch_goodreads`
 
 ## Run everything
-`make all`
+`mise run all`
 

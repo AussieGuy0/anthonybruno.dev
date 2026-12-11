@@ -1,6 +1,42 @@
 # Tool versions for working on the site: `mise install` sets them up.
 [tools]
-# Builds hyde (`make build`, `make serve`); matches build.zig.zon.
+# Builds hyde (`mise run build`, `mise run serve`); matches build.zig.zon.
 zig = "0.17.1"
 # Runs the Goodreads and Strava sync scripts in _scripts/.
 go = "1.25"
+
+[tasks.build]
+description = "Build the site into _site/ with hyde (pinned in build.zig.zon)"
+run = "zig build"
+
+[tasks.serve]
+description = "Build and serve the site on http://localhost:4000, reloading on changes"
+run = "zig build serve -- --livereload --config _config.yml,_config_dev.yml"
+
+[tasks.check]
+description = "Fail if any internal link or #anchor is broken"
+run = "zig build check"
+
+[tasks.fetch_goodreads]
+description = "Pull read books from Goodreads"
+dir = "_scripts/goodreads"
+run = "go run ./*.go"
+
+[tasks.fetch_strava]
+description = "Pull activities from Strava (needs _scripts/strava/.env)"
+dir = "_scripts/strava"
+run = "set -a && . ./.env && go run main.go strava.go jekyll.go"
+
+[tasks.fetch_til]
+description = "Copy TILs from the notes in ~/Drive"
+run = "cp ~/Drive/Notes/knowledge/reference/TIL/* _tils/"
+
+[tasks.new_post]
+description = "Create a new post: mise run new_post \"My title\""
+dir = "_scripts"
+run = "./createPost.sh"
+
+[tasks.all]
+description = "Fetch TILs, then serve the site"
+depends = ["fetch_til"]
+run = "mise run serve"
