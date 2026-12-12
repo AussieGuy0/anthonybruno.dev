@@ -32,14 +32,10 @@ url: https://anthonybruno.dev
 logo: "/favicon.ico"
 author:
   name: Anthony Bruno
-  twitter: DownUnder_Dev
   url: https://anthonybruno.dev
-twitter:
-  username: DownUnder_Dev
 social:
   name: Anthony Bruno
   links:
-    - https://twitter.com/DownUnder_Dev
     - https://github.com/AussieGuy0
     - https://dev.to/aussieguy
     - https://au.linkedin.com/in/anthonybruno1996
