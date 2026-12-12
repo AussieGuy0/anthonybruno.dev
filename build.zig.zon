@@ -6,8 +6,8 @@
     .dependencies = .{
         // The site generator. To update: zig fetch --save git+https://github.com/AussieGuy0/hyde
         .hyde = .{
-            .url = "git+https://github.com/AussieGuy0/hyde#e34a417e218f1a54ed287a0918ae21a9f1636913",
-            .hash = "hyde-0.1.0-nv3yeg78BQC9JT71EQZG3dEdQabzyO0y8-8P9IlOVXDz",
+            .url = "git+https://github.com/AussieGuy0/hyde#6f4004303ea4bba79e62f658f8c86c3565e264e2",
+            .hash = "hyde-0.1.0-nv3yesz_BQDbbIldiSBpEUoZO-zzjks691oh-_KGKRDt",
         },
     },
     .paths = .{ "build.zig", "build.zig.zon" },
