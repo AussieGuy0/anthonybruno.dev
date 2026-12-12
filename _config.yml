@@ -4,6 +4,7 @@ plugins:
   - jekyll-feed
   - jekyll-redirect-from
   - jekyll-sitemap
+  - social_cards
 highlighter: rouge
 permalink: pretty
 exclude:
@@ -43,3 +44,12 @@ social:
     - https://github.com/AussieGuy0
     - https://dev.to/aussieguy
     - https://au.linkedin.com/in/anthonybruno1996
+
+# Link preview images (og:image) for posts and TILs, in the site's colours.
+social_cards:
+  collections: [posts, tils]
+  background: "#fdfdfd"
+  color: "#000000"
+  muted: "#808080"
+  accent: "#27ae60"
+  footer: anthonybruno.dev
