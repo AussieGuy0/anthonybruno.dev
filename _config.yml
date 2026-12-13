@@ -5,6 +5,7 @@ plugins:
   - jekyll-redirect-from
   - jekyll-sitemap
   - social_cards
+  - images
 highlighter: rouge
 permalink: pretty
 exclude:
