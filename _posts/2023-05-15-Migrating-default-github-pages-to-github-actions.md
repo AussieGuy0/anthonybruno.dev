@@ -13,14 +13,14 @@ version is used. This seems to be getting a little bit out of date as time goes 
 dependencies on [this page](https://pages.github.com/versions/). At time of writing, it uses Jekyll
 3.9.3 (latest version is 4.3.2), and ruby 2.7.4 (latest version is 3.2.2).
 
-![](/media/github-actions/versions.png)
+![The GitHub Pages dependency versions page, listing jekyll 3.9.3](/media/github-actions/versions.png)
 
 
 Additionally, GitHub restricts what Jekyll plugins you can use and actually
 enables certain plugins that can't be disabled. For instance, it brings in `jekyll-coffeescript`...
 which is used to convert coffeescript...even though my site doesn't have any coffeescript (it's 2023!).
 
-![](/media/github-actions/plugins.png)
+![GitHub Pages' list of plugins that are enabled by default and cannot be disabled](/media/github-actions/plugins.png)
 
 For these reasons, I looked into alternatives, and I found out that you can use GitHub actions to
 deploy a site!
@@ -42,7 +42,7 @@ actions.
 We can do this via Settings -> Pages. We just need to change the 'Source' as shown in the screenshot
 below:
 
-![](/media/github-actions/settings.png)
+![The repository's Pages settings, with the source set to GitHub Actions](/media/github-actions/settings.png)
 
 Note that this won't really do anything, until we do the next step!
 
@@ -194,7 +194,7 @@ of your repository.
 
 Here is an example of mine:
 
-![](/media/github-actions/success.png)
+![A successful Jekyll Build and Deploy run, with build and deploy jobs](/media/github-actions/success.png)
 
 And the fact that you can read this page, means that the workflow is deploying the site. Yay!
 

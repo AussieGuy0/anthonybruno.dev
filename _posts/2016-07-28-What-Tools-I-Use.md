@@ -4,7 +4,7 @@ title: What Tools I Use
 excerpt: In this post, I wanted to share what tools I use regularly. I believe that every developer should have a small 'go-to' selection of tools on their tool belt.
 tags: Tools Software
 ---
-![toolImage](http://d2rpukhlpcbfio.cloudfront.net/img/brand-wiha-1.jpg)
+![A collection of Wiha hand tools](https://d2rpukhlpcbfio.cloudfront.net/img/brand-wiha-1.jpg)
 
 Long time no see! A mixture of uni and life commitments as meant I've not had a
 whole lot of free time to keep this blog up to date. Nevertheless, I have come

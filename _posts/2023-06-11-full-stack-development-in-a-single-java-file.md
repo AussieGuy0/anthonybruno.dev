@@ -6,7 +6,7 @@ redirect_from:
 tags: Java Htmx
 ---
 
-![](/media/htmx-1/banner.png)
+![The epic handshake meme, with the arms labelled Javalin, htmx and j2html](/media/htmx-1/banner.jpg)
 
 ## Introduction
 
@@ -208,7 +208,7 @@ If we run this, we will see some output in the console.
 Once you see the "Javalin" started command, we can put in the url `http://localhost:8080` into a
 browser. This should show something like this:
 
-![](/media/htmx-1/hello-world.png)
+![A browser at localhost:8080 showing a "Hello world" heading](/media/htmx-1/hello-world.png)
 
 Isn't it beautiful?
 
@@ -377,7 +377,7 @@ Putting all the code we have together, we should have something that looks like 
 
 If we run the code, we should see something like the following:
 
-![](/media/htmx-1/counter-1.png)
+![The page with a "count: 0" heading and an Increment button](/media/htmx-1/counter-1.png)
 
 Now press 'increment' and see what happens!
 
@@ -386,7 +386,7 @@ Now press 'increment' and see what happens!
 If we have the network tab open, we can see the request to `/increment`, with the html being
 returned.
 
-![](/media/htmx-1/counter-2.png)
+![The count at 1, with the network tab showing a POST to /increment that returned the new counter heading](/media/htmx-1/counter-2.png)
 
 The counter will persist even if you refresh the page, as the number is stored on the server!
 
@@ -396,4 +396,4 @@ I hope you have enjoyed learning a bit about Javalin, j2html and htmx!
 If you want to see see an example of a todo app using Javalin, you can have a look at this github
 repository: [java-htmx-todo](https://github.com/AussieGuy0/java-htmx-todo/)
 
-![](/media/htmx-1/todo.png)
+![A todo app with a list of tasks, some ticked off, and a field to add more](/media/htmx-1/todo.png)
